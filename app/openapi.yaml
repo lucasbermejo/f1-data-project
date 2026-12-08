@@ -1,0 +1,213 @@
+openapi: 3.0.3
+info:
+  title: API F1 - Circuitos
+  description: Servicio para gestionar los circuitos de Fórmula 1.
+  version: 1.0.0
+servers:
+  - url: http://localhost:5000/api/v1
+    description: Servidor local de desarrollo
+
+components:
+  schemas:
+    Circuito:
+      type: object
+      required:
+        - id
+        - nombre
+        - ubicacion
+        - tipo_circuito
+        - longitud
+        - drs
+      properties:
+        id:
+          type: integer
+          example: 1
+        nombre:
+          type: string
+          example: "Circuito de Spa-Francorchamps"
+        ubicacion:
+          type: string
+          example: "Bélgica"
+        tipo_circuito:
+          type: string
+          example: "permanente"
+        longitud:
+          type: number
+          format: float
+          example: 7.004
+        drs:
+          type: integer
+          example: 2
+        imagen:
+          type: string
+          example: "spa.jpg"
+        user:
+          type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+            nombre:
+              type: string
+            email:
+              type: string
+            role:
+              type: string
+        weather:
+          type: object
+          nullable: true
+          description: Datos meteorológicos en tiempo real obtenidos de Open-Meteo
+
+    NewCircuito:
+      type: object
+      required:
+        - nombre
+        - ubicacion
+        - tipo_circuito
+        - longitud
+        - drs
+      properties:
+        nombre:
+          type: string
+          example: "Circuito de Mónaco"
+        ubicacion:
+          type: string
+          example: "Mónaco"
+        tipo_circuito:
+          type: string
+          example: "urbano"
+        longitud:
+          type: number
+          example: 3.337
+        drs:
+          type: integer
+          example: 1
+
+    EditCircuito:
+      type: object
+      properties:
+        nombre:
+          type: string
+          example: "Circuito de Mónaco"
+        ubicacion:
+          type: string
+          example: "Mónaco"
+        tipo_circuito:
+          type: string
+          example: "urbano"
+        longitud:
+          type: number
+          example: 3.337
+        drs:
+          type: integer
+          example: 1
+
+paths:
+  /circuitos:
+    get:
+      summary: Obtiene la lista de todos los circuitos
+      tags:
+        - Circuitos
+      responses:
+        "200":
+          description: Lista de circuitos recuperada con éxito.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Circuito"
+
+    post:
+      summary: Crea un nuevo circuito
+      tags:
+        - Circuitos
+      parameters:
+        - name: X-User-Id
+          in: header
+          required: true
+          description: UUID del usuario que crea el circuito
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        description: Objeto JSON con los datos del nuevo circuito
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewCircuito"
+      responses:
+        "201":
+          description: Circuito creado exitosamente.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Circuito"
+        "400":
+          description: Error de validación en los datos enviados.
+
+  /circuitos/{id}:
+    get:
+      summary: Obtiene un circuito por su ID
+      tags:
+        - Circuitos
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Circuito encontrado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Circuito"
+        "404":
+          description: Circuito no encontrado.
+
+    put:
+      summary: Actualiza un circuito existente
+      tags:
+        - Circuitos
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EditCircuito"
+      responses:
+        "200":
+          description: Circuito actualizado correctamente.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Circuito"
+        "400":
+          description: Error de validación.
+        "404":
+          description: Circuito no encontrado.
+
+    delete:
+      summary: Elimina un circuito
+      tags:
+        - Circuitos
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Circuito eliminado correctamente.
+        "404":
+          description: Circuito no encontrado.

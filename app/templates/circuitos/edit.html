@@ -1,0 +1,58 @@
+{% extends 'layout.html' %}
+{% block content %}
+    <h1 id="texto_inicial_new">EDITAR CIRCUITO</h1>
+    <p id="texto_secundario_new">Modifica los parámetros del GP de {{ circuito.ubicacion }}</p>
+
+    <div class="formulario_total">
+        <form action="/circuitos/{{ circuito.id }}/edit" method="POST" enctype="multipart/form-data">
+            
+            <div class="formulario">
+                <label for="file">Cambiar Imagen del Circuito</label>
+                <input type="file" id="file" name="file" accept=".png, .jpg, .jpeg">
+            </div>
+
+            <div class="formulario">
+                <label for="nombre">Nombre del Gran Premio:</label>
+                <input type="text" name="nombre" id="nombre" value="{{ circuito.nombre }}" required>
+            </div>
+
+            <div class="formulario">
+                <label for="ubicacion">País / Ciudad:</label>
+                <input type="text" name="ubicacion" id="ubicacion" value="{{ circuito.ubicacion }}" required>
+            </div>
+
+            <div class="formulario">
+                <label for="tipo_circuito">Tipo de circuito</label>
+                <select name="tipo_circuito" id="tipo_circuito">
+                    <option value="Permanente" {% if circuito.tipo_circuito == 'Permanente' %}selected{% endif %}>Circuito Permanente</option>
+                    <option value="Urbano" {% if circuito.tipo_circuito == 'Urbano' %}selected{% endif %}>Circuito Urbano</option>
+                    <option value="Híbrido" {% if circuito.tipo_circuito == 'Híbrido' %}selected{% endif %}>Circuito Híbrido</option>
+                </select>
+            </div>
+
+            <div class="formulario">
+                <label for="longitud">Longitud Total del trazado (km):</label>
+                <input type="number" step="0.001" name="longitud" id="longitud" value="{{ circuito.longitud }}" required>
+            </div>
+
+            <div class="formulario">
+                <label for="drs">Zonas de DRS:</label>
+                <select name="drs" id="drs">
+                    <option value="1" {% if circuito.drs == 1 %}selected{% endif %}>1 Zona de DRS</option>
+                    <option value="2" {% if circuito.drs == 2 %}selected{% endif %}>2 Zonas de DRS</option>
+                    <option value="3" {% if circuito.drs == 3 %}selected{% endif %}>3 Zonas de DRS</option>
+                    <option value="4" {% if circuito.drs == 4 %}selected{% endif %}>4 Zonas de DRS</option>
+                </select>
+            </div>
+
+            <div class="formulario">
+                <button type="submit" class="boton_guardar">ACTUALIZAR DATOS DEL CIRCUITO</button>
+            </div>
+            
+        </form>
+    </div>
+
+    <div class="boton_galeria">
+        <a href="/circuitos/" class="boton_ir_galeria">CANCELAR Y VOLVER</a>
+    </div>
+{% endblock %}

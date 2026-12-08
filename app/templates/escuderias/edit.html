@@ -1,0 +1,34 @@
+{% extends 'layout.html' %}
+{% block content %}
+    <h1 id="texto_inicial_new">EDITAR ESCUDERÍA</h1>
+    <p id="texto_secundario_new">Modificando la base de datos del equipo</p>
+
+    <div class="formulario_total">
+        <form action="/escuderias/{{ escuderia.id }}/edit" method="POST">
+            
+            <div class="formulario">
+                <label for="nombre">Nombre de la Escudería:</label>
+                <input type="text" name="nombre" id="nombre" value="{{ escuderia.nombre }}" required>
+            </div>
+
+            <div class="formulario">
+                <label for="jefe">Team Principal (Jefe de Equipo):</label>
+                <input type="text" name="jefe_equipo" id="jefe_equipo" value="{{ escuderia.jefe_equipo }}" required>
+            </div>
+
+            <div class="formulario">
+                <label for="motor">Unidad de Potencia (Motor):</label>
+                <input type="text" name="motor" id="motor" value="{{ escuderia.motor }}" required>
+            </div>
+
+            <div class="formulario">
+                <button type="submit" class="boton_guardar">GUARDAR CAMBIOS</button>
+            </div>
+            
+        </form>
+    </div>
+
+    <div class="boton_galeria">
+        <a href="/escuderias/" class="boton_ir_galeria">CANCELAR Y VOLVER</a>
+    </div>
+{% endblock %}

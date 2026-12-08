@@ -1,0 +1,62 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+    <h1 id="titulo_about">¿QUIENES SOMOS NOSOTROS?</h1>
+    <p id="parrafo_about">
+    <strong>F1 Data Project</strong> es una plataforma web desarrollada por <strong>Lucas Bermejo Martín</strong>, estudiante de 
+    Ingeniería de sistemas de datos.
+    <br> El objetivo de este proyecto es ofrecer un <strong>análisis técnico de la Fórmula 1</strong> 
+    para aficionados, utilizando tecnologías web para comparar escuderías, analizar 
+    circuitos y revivir la historia de este fascinante deporte.
+    </p>
+
+    <h3 id = 'texto_fotos_pilotos'>MIS GRANDES INSPIRACIONES PARA CREAR LA WEB</h3>
+
+    <div class="fotos_about">
+        <div class="fotopiloto foto_senna">
+            <a href="https://es.wikipedia.org/wiki/Ayrton_Senna" target="_blank">
+            <img id = 'senna1' src="/images/senna.jpg" >
+            </a>
+        </div>
+        <div class = 'fotopiloto foto_lauda'>
+            <a href="https://es.wikipedia.org/wiki/Niki_Lauda" target="_blank">
+            <img src="/images/lauda.jpg" >
+            </a>
+        </div>
+        <div class="fotopiloto foto_mansell">
+            <a href="https://es.wikipedia.org/wiki/Nigel_Mansell" target="_blank">
+            <img src="/images/mansell.jpg" >
+            </a>
+        </div>
+        <div class="fotopiloto foto_nano">
+            <a href="https://es.wikipedia.org/wiki/Fernando_Alonso" target="_blank">
+            <img src="/images/nano.jpg" >
+            </a>
+        </div>
+    </div>
+
+    <h2 id="texto_contacto">CONTACTA CON NOSOTROS</h2>
+    <div class="datos_contacto">
+        <p>
+            <span class="icono">🏎️</span> 
+            <strong>Team Principal:</strong> Lucas Bermejo Martín
+        </p>
+        
+        <p>
+            <span class="icono">📧</span> 
+            <strong>Email:</strong> 
+            <a href="mailto:lucas@example.com">lucas@example.com</a>
+        </p>
+
+        <p>
+            <span class="icono">📱</span> 
+            <strong>Teléfono:</strong> 
+            <a href="tel:+34910666666">+34 910 66 66 66</a>
+        </p>
+
+        <p>
+            <span class="icono">📍</span> 
+            <strong>Localización:</strong> Universidad Politécnica de Madrid (ETSIT)
+        </p>
+    </div>
+{% endblock %}

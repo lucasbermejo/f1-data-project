@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+env/
+venv/
+.venv/
+.ruff_cache/
+
+# runtime files
+*.log
+app/assets/
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

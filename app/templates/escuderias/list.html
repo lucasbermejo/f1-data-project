@@ -1,0 +1,36 @@
+{% extends 'layout.html' %}
+{% block content %}
+    <h1 id="titulo_list">ANÁLISIS TÉCNICO DE LAS DIFERENTES ESCUDERÍAS</h1>
+    <p id="parrafo_inicio_list">Análisis detallado de equipo y unidades de potencia</p>
+
+    <div class="boton_new">
+        <a href="/escuderias/new">REGISTRAR ESCUDERIA</a>
+    </div>
+
+    <h3 id="frase_list">PRINCIPALES CANDIDATOS PARA ESTE 2026</h3>
+    <div class="tabla_organizar">
+        {% for escuderia in escuderias %}
+        <details class="ferrari">
+            <summary>
+                <div class="cabecera_equipos_list">
+                    <img src="/images/{{ escuderia.logo }}" class="logo_equipo_list">
+                    <span class="nombre_escuderia">{{ escuderia.nombre }}</span>
+                </div>
+                <div class="botones_borrar_update">
+                    <a href="/escuderias/{{ escuderia.id }}/edit" class="update">UPDATE</a>
+                    <form action="/escuderias/{{ escuderia.id }}/delete" method="POST">
+                        <button type="submit" class="delete">DELETE</button>
+                    </form>
+                </div>
+            </summary>
+
+            <div class="desplegable">
+                <div class="info">
+                    <p><strong>Jefe de Equipo:</strong> {{ escuderia.jefe_equipo }}</p>
+                    <p><strong>Motor:</strong> {{ escuderia.motor }}</p>
+                </div>
+            </div>
+        </details>
+        {% endfor %}
+    </div>
+{% endblock %}

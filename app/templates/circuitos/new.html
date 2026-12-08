@@ -1,0 +1,60 @@
+{% extends 'layout.html' %}
+{% block content %}
+    <h1 id="texto_inicial_new">CONFIGURADOR DE CIRCUITOS DE LA FIA</h1>
+    <p id="texto_secundario_new">Introduce los parámetros necesarios para generar un nuevo trazado</p>
+
+    <div class="formulario_total">
+        <form action="/circuitos/" method="post" enctype="multipart/form-data">
+    
+            <div class="formulario">
+                <label for="nombre">Nombre del Gran Premio:</label>
+                <input type="text" name="nombre" id="nombre" placeholder="Ej: GP de Segovia" required>
+            </div>
+
+            <div class="formulario">
+                <label for="file">Imagen del Circuito</label>
+                <input type="file" id="file" name="file" accept=".png, .jpg, .jpeg">
+            </div>
+
+            <div class="formulario">
+                <label for="ubicacion">País / Ciudad:</label>
+                <input type="text" name="ubicacion" id="ubicacion" placeholder="Ej: España" required>
+            </div>
+
+            <div class="formulario">
+                <label for="tipo_circuito">Tipo de circuito</label>
+                <select name="tipo_circuito" id="tipo_circuito">
+                    <option value="Permanente">Circuito Permanente (Ej: Montmeló)</option>
+                    <option value="Urbano">Circuito Urbano (Ej: Mónaco)</option>
+                    <option value="Híbrido">Circuito Híbrido (Ej: Miami)</option>
+                    <option value="Óvalo">Óvalo (Estilo Indycar)</option>
+                </select>
+            </div>
+
+            <div class="formulario">
+                <label for="longitud">Longitud Total del trazado (km):</label>
+                <input type="number" step="0.001" name="longitud" id="longitud" placeholder="Ej: 5.317"  min = '2' max = '10' required>
+            </div>
+
+            <div class="formulario">
+                <label for="drs">Zonas de DRS:</label>
+                <select name="drs" id="drs">
+                    <option value="1">1 Zona de DRS</option>
+                    <option value="2">2 Zonas de DRS</option>
+                    <option value="3" selected>3 Zonas de DRS</option>
+                    <option value="4">4 Zonas de DRS</option>
+                </select>
+            </div>
+
+            <div class="formulario">
+                <button type="submit" class="boton_guardar">GUARDAR CIRCUITO EN EL CALENDARIO</button>
+            </div>
+            
+        </form>
+    </div>
+
+    <div class="boton_galeria">
+        <h3>CONSULTAR LOS CIRCUITOS EXISTENTES</h3>
+        <a href="/circuitos/" class="boton_ir_galeria">VER CALENDARIO OFICIAL</a>
+    </div>
+{% endblock %}

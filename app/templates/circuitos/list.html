@@ -1,0 +1,49 @@
+{% extends 'layout.html' %}
+{% block content %}
+    <h1 id="titulo_inicial_circuitos">CIRCUITOS OFICIALES F1 2026</h1>
+    <p id="titulo_secundario_circuitos">SELECCIONA UN TRAZADO PARA VER SUS CARACTERÍSTICAS</p>
+    
+    <div class="boton_galeria">
+        <a href="/circuitos/new" class="boton_ir_galeria">REGISTRAR NUEVO CIRCUITO</a>
+    </div>
+
+    <div class="buscador_circuitos">
+        <form action="/circuitos/" method="GET">
+            <label for="b_nombre">Buscar:</label>
+            <input type="text" name="b_nombre" id="b_nombre" placeholder="Ej: Monza">
+            
+            <label for="b_tipo">Tipo de Circuito:</label>
+            <select name="b_tipo" id="b_tipo">
+                <option value="">Todos</option>
+                <option value="Urbano" {% if request.args.get('b_tipo') == 'Urbano' %}selected{% endif %}>Urbano</option>
+                <option value="Permanente" {% if request.args.get('b_tipo') == 'Permanente' %}selected{% endif %}>Permanente</option>
+            </select>
+
+            <button type="submit">FILTRAR</button>
+            <a href="/circuitos/">Limpiar filtros</a>
+        </form>
+    </div>
+
+    <div class="panel_circuitos">
+        {% for circuito in circuitos %}
+            <div class="info_circuito">
+                <div class="imagen_circuito">
+                    <img src="/thumbnails/{{ circuito.imagen }}" alt="Miniatura del circuito {{ circuito.nombre }}">
+                </div>
+                
+                <div class="info_foto_circuito">
+                    <h3>GP DE {{ circuito.ubicacion }}</h3>
+                    <p>{{ circuito.nombre }}</p>
+                    
+                    <div>
+                        <a href="/circuitos/{{ circuito.id }}">VER</a>
+                        <a href="/circuitos/{{ circuito.id }}/edit">EDITAR</a>
+                        <form action="/circuitos/{{ circuito.id }}/delete" method="POST">
+                            <button type="submit">BORRAR</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

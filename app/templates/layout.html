@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>F1 Data Project</title>
+        <meta charset="utf-8">
+        <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+        <link rel="stylesheet" href="/stylesheets/estilos.css"></link>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <a href="/">Inicio</a>
+                <a href="/about">About</a>
+
+                {% if 'user' not in session %}
+                    <a href="/auth/login">Login</a>
+                    <a href="/auth/register">Registro</a>
+                {% endif %}
+
+                {% if session['user'] %}
+                    <a href="/circuitos">Circuitos</a>
+                    {% if session['user']['role'] == 'admin' %}
+                        <a href="/usuarios/">Users</a>
+                    {% endif %}
+                    <span>Bienvenido, {{session['user']['nombre']}}</span>
+                    <a href="/auth/logout">Logout</a>
+                {% endif %}
+            </nav>
+        </header>
+
+        <div class="contenedor-flash">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alerta" style="text-align: center; padding: 15px; border-radius: 10px; color: white; margin-bottom: 10px; {% if category == 'error' %} background-color: red; {% else %} background-color: green; {% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+            {% endwith %}
+        </div>
+        {% block content %}
+        {% endblock %}
+    </body>
+</html>

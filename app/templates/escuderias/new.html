@@ -1,0 +1,34 @@
+{% extends 'layout.html' %}
+{% block content %}
+    <h1 id="texto_inicial_new">REGISTRAR NUEVA ESCUDERÍA</h1>
+    <p id="texto_secundario_new">Añade un nuevo equipo a la parrilla de la FIA</p>
+
+    <div class="formulario_total">
+        <form action="/escuderias/" method="POST">
+            
+            <div class="formulario">
+                <label for="nombre">Nombre de la Escudería:</label>
+                <input type="text" name="nombre" id="nombre" placeholder="Ej: Aston Martin Aramco" required>
+            </div>
+
+            <div class="formulario">
+                <label for="jefe">Team Principal (Jefe de Equipo):</label>
+                <input type="text" name="jefe_equipo" id="jefe_equipo" placeholder="Ej: Mike Krack" required>
+            </div>
+
+            <div class="formulario">
+                <label for="motor">Unidad de Potencia (Motor):</label>
+                <input type="text" name="motor" id="motor" placeholder="Ej: Mercedes" required>
+            </div>
+
+            <div class="formulario">
+                <button type="submit" class="boton_guardar">INSCRIBIR EQUIPO</button>
+            </div>
+            
+        </form>
+    </div>
+
+    <div class="boton_galeria">
+        <a href="/escuderias/" class="boton_ir_galeria">CANCELAR Y VOLVER</a>
+    </div>
+{% endblock %}

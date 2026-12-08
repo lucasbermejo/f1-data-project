@@ -1,0 +1,26 @@
+{% extends 'layout.html' %}
+{% block content %}
+    <h1 id="titulo_inicial_circuitos">SISTEMA DE GESTIÓN DE USUARIOS</h1>
+    <p id="titulo_secundario_circuitos">ADMINISTRACIÓN DE ACCESOS A LA PLATAFORMA</p>
+
+    <div class="boton_galeria">
+        <a href="/usuarios/new" class="boton_ir_galeria">REGISTRAR NUEVO USUARIO</a>
+    </div>
+
+    <div class="panel_circuitos">
+        {% for usuario in usuarios %}
+            <div class="info_circuito">
+                <h3>{{ usuario.username }}</h3>
+                <p><strong>Email:</strong> {{ usuario.email }}</p>
+                <p><strong>ID de acceso:</strong> {{ usuario.id }}</p>
+
+                <div>
+                    <a href="/usuarios/{{ usuario.id }}/edit">EDITAR PERFIL</a>
+                    <form action="/usuarios/{{ usuario.id }}/delete" method="POST">
+                        <button type="submit">BORRAR USUARIO</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'layout.html' %}
+{% block content %}
+    <h1 id="titulo_inicial">Bienvenido a la Fórmula 1 2026</h1>
+    <h3 id="titulo_secundario">Plataforma de análisis técnico de la F1</h3>
+    <div class="video_f1">  
+        <video id = 'video_incial'src="/images/EDIT_F1.mp4" controls autoplay muted loop></video>
+    </div>
+
+    <h2 id="texto_escuderias_inicio">PRINCIPALES ESCUDERIAS 2026</h2>
+
+    <div class = 'escuderias_inicio'>
+
+        <div class="fotos fotos_ferrari">
+            <a href="/escuderias/">
+                <img id = 'ferrari1' src="/images/ferrari_logo.png" >
+            </a>
+        </div>
+
+        <div class="fotos fotos_redbull">
+            <a href="/escuderias/">
+                <img id = 'redbull1' src="/images/redbull_logo.jpg" >
+            </a>
+        </div>
+
+        <div class="fotos fotos_mercedes">
+            <a href="/escuderias/">
+                <img id = 'mercedes1' src='/images/merce_logo.jpg'>
+            </a>
+        </div>
+    </div>
+{% endblock %}

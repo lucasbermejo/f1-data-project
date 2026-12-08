@@ -1,0 +1,46 @@
+{% extends 'layout.html' %}
+{% block content %}
+    
+    <h1 class="titulo_show">GRAN PREMIO DE {{ circuito.ubicacion }}</h1>
+    
+    <a href="/circuitos/" class="botón_volver">VOLVER AL CALENDARIO</a>
+
+    <div class="ficha_circuito">
+        <h2 class="nombre_circuito_ficha">{{ circuito.nombre }}</h2>
+
+        {% if circuito.imagen %}
+            <div style="text-align: center; margin-bottom: 30px;">
+                <img src="/download/{{ circuito.imagen }}" alt="Imagen de {{ circuito.nombre }}">
+            </div>
+        {% endif %}
+
+        <div class="grid_datos_circuito">
+            <div class="datos_circuito">
+                <span class="titulo_dato">TIPO DE CIRCUITO</span>
+                <span class="respuesta_dato">{{ circuito.tipo_circuito }}</span>
+            </div>
+
+            <div class="datos_circuito">
+                <span class="titulo_dato">LONGITUD</span>
+                <span class="respuesta_dato">{{ circuito.longitud }} (KM)</span>
+            </div>
+
+            <div class="datos_circuito">
+                <span class="titulo_dato">ZONAS DRS</span>
+                <span class="respuesta_dato">{{ circuito.drs }} Zonas</span>
+            </div>
+            
+            <div class="datos_circuito">
+                <span class="titulo_dato">ID DEL SERVIDOR</span>
+                <span class="respuesta_dato">{{ circuito.id }}</span>
+            </div>
+        </div>
+
+        <div class="parrafo_circuito">
+            <h3>ÁNALISIS DEL TRAZADO</h3>
+            <p>
+                Estás viendo los datos técnicos del el circuito de {{ circuito.nombre }} que está en {{ circuito.ubicacion }}.
+            </p>
+        </div>
+    </div>
+{% endblock %}
